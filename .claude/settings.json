@@ -1,0 +1,51 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(mkdir *)",
+      "Bash(echo *)",
+      "Read(**)",
+      "Write(site/src/**)",
+      "Write(agents/**)",
+      "Write(prompts/**)",
+      "Write(docs/**)",
+      "Write(.claude/diary/**)",
+      "Write(.claude/LEARNINGS.md)",
+      "Write(.claude/commands/**)",
+      "Write(.claude/skills/**)",
+      "Write(CLAUDE.md)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(del /f *)",
+      "Write(.env)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '✅ Session terminée. Tape /diary pour capturer les apprentissages.'"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Vérification sécurité : pas de clés API dans la commande'"
+          }
+        ]
+      }
+    ]
+  }
+}
