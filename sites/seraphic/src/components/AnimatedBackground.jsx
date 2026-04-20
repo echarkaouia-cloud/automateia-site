@@ -2,7 +2,8 @@ import { useRef, useMemo } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 
-const PARTICLE_COUNT = 1400
+const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
+const PARTICLE_COUNT = isMobile ? 500 : 1400
 
 const Particles = () => {
   const pointsRef = useRef()
@@ -53,10 +54,10 @@ const Particles = () => {
         />
       </bufferGeometry>
       <pointsMaterial
-        size={0.045}
-        color="#C9A96E"
+        size={0.08}
+        color="#E8C98A"
         transparent
-        opacity={0.75}
+        opacity={0.9}
         sizeAttenuation
         blending={THREE.AdditiveBlending}
         depthWrite={false}
@@ -94,7 +95,7 @@ const Ribbon = ({ offset = 0, color = '#C9A96E' }) => {
       <meshBasicMaterial
         color={color}
         transparent
-        opacity={0.35}
+        opacity={0.65}
         blending={THREE.AdditiveBlending}
       />
     </mesh>
@@ -103,20 +104,26 @@ const Ribbon = ({ offset = 0, color = '#C9A96E' }) => {
 
 export const AnimatedBackground = () => {
   return (
-    <div className="fixed inset-0 -z-10 pointer-events-none">
-      <div className="absolute inset-0 bg-radial-dark" />
+    <div className="fixed inset-0 z-0 pointer-events-none">
+      {/* CSS animated gradient fallback — always visible even without WebGL */}
+      <div className="absolute inset-0 animate-[gradientShift_18s_ease-in-out_infinite]"
+        style={{
+          background:
+            'radial-gradient(ellipse at 20% 20%, rgba(201,169,110,0.18), transparent 55%), radial-gradient(ellipse at 80% 80%, rgba(232,201,138,0.12), transparent 55%), #0a0a0a'
+        }}
+      />
       <Canvas
         camera={{ position: [0, 0, 10], fov: 60 }}
         dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: true }}
+        style={{ position: 'absolute', inset: 0 }}
       >
-        <color attach="background" args={['#0A0A0A']} />
         <fog attach="fog" args={['#0A0A0A', 8, 22]} />
         <Particles />
         <Ribbon offset={0} color="#C9A96E" />
         <Ribbon offset={2.1} color="#E8C98A" />
       </Canvas>
-      <div className="absolute inset-0 bg-gradient-to-b from-dark/40 via-transparent to-dark/80 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-dark/30 via-transparent to-dark/70 pointer-events-none" />
     </div>
   )
 }

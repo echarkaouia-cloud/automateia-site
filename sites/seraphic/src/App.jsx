@@ -20,7 +20,7 @@ const App = () => {
       <Cursor />
       <AnimatedBackground />
       <Navbar />
-      <main className="relative">
+      <main className="relative z-10">
         <Hero />
         <Services />
         <About />
@@ -28,7 +28,9 @@ const App = () => {
         <Booking />
         <Contact />
       </main>
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </>
   )
 }
