@@ -1,0 +1,17 @@
+node_modules
+dist
+.env
+.env.local
+.env.*.local
+*.log
+.pnp.*
+.yarn/*
+.DS_Store
+coverage
+.vscode
+.idea
+output/*
+!output/.gitkeep
+playwright-report
+test-results
+.cache

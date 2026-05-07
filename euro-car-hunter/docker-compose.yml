@@ -1,0 +1,25 @@
+services:
+  euro-car-hunter:
+    build: .
+    image: euro-car-hunter:latest
+    container_name: euro-car-hunter
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      HEADLESS: "true"
+    volumes:
+      - ./output:/app/output
+    # Playwright/Chromium occasionally needs SYS_ADMIN for sandboxing.
+    # We rely on the official Playwright image which is already configured;
+    # no special caps needed in headless mode.
+    init: true
+    shm_size: "1gb"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8787/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
