@@ -58,9 +58,8 @@ const detectMakeModel = (text: string): { make?: string; model?: string } => {
     const idx = lower.indexOf(make);
     if (idx >= 0) {
       const after = text.slice(idx + make.length).trim();
-      const modelMatch = after.match(/^([a-z0-9][a-z0-9\- ]{0,30})/i);
-      const model = modelMatch?.[1]?.trim().split(/[,;.]/)[0]?.trim();
-      const cleanModel = model && model.length >= 1 && model.length <= 30 ? model : undefined;
+      const modelMatch = after.match(/^([a-z0-9][a-z0-9-]{0,15})/i);
+      const cleanModel = modelMatch?.[1]?.trim() || undefined;
       return { make: make.replace("vw", "volkswagen"), model: cleanModel };
     }
   }
